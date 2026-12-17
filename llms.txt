@@ -25,3 +25,5 @@
 
 ## 링크
 - 체험판: https://lightpia74.github.io/quotekit-demo/
+- LaunchCheck(출시 전 개인정보·AI 고지 진단): https://lightpia74.github.io/launchcheck/
+- 영수증킷 ReceiptKit(영수증 → CSV 정리): https://lightpia74.github.io/receiptkit/
