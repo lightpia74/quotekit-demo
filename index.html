@@ -274,6 +274,7 @@ body.is-demo .demoOnly{display:block}
 
   <!-- ================= 작성 ================= -->
   <section class="pane on" id="pane-editor">
+    <!--DEMO-ONLY-->
     <section class="demoHero demoOnly" id="demoHero" aria-label="견적킷 소개">
       <p class="dh-k">시공·인테리어 현장 견적서 · 설치 없음 · 무료 체험</p>
       <h1>현장에서 3분, A4 견적서 PDF로</h1>
@@ -283,6 +284,7 @@ body.is-demo .demoOnly{display:block}
         <a class="btn btn-ghost" href="#compare">정식판 혜택 비교</a>
       </div>
     </section>
+    <!--/DEMO-ONLY-->
     <div class="toolbar">
       <button class="btn btn-primary" id="btnNew">+ 새 견적</button>
       <button class="btn btn-ghost" id="btnPrint">인쇄 / PDF 저장</button>
@@ -461,12 +463,14 @@ body.is-demo .demoOnly{display:block}
 <!-- 인쇄 전용 -->
 <div id="printSheet"></div>
 
+<!--DEMO-ONLY-->
 <div class="demobar demoOnly" id="demobar">
   <span>체험판 · 항목 3줄까지, 인쇄물에 워터마크</span>
   <div class="spacer"></div>
   <a class="btn demo-more" href="#more" id="btnMore">무료 도구 2종</a>
   <a class="btn" href="#" id="btnBuy">정식판 보기</a>
 </div>
+<!--/DEMO-ONLY-->
 <div class="toast" id="toast"></div>
 
 <script>window.demo="demo";</script>
@@ -477,6 +481,10 @@ body.is-demo .demoOnly{display:block}
   var MODE = window.demo || 'pro';
   var DEMO = MODE === 'demo';
   var DEMO_MAX_ROWS = 3;
+  var DEMO_WM = '<div class="wm">체험판</div>';
+  var DEMO_MSG_QUOTES = '체험판은 견적 1건까지 저장됩니다 · 정식판은 제한 없음';
+  var DEMO_MSG_ROWS = '체험판은 항목 3줄까지입니다 · 정식판은 제한 없음';
+  var DEMO_MSG_DUP = '체험판에서는 복제할 수 없습니다 · 정식판에서 가능';
   var KEY = 'quotekit_v1';
   var BUY_URL = '#notify'; // 정식판 출시 알림 섹션(2026-12-18) — 크몽 상품 승인 후 상품 URL 로 교체
 
@@ -586,7 +594,7 @@ body.is-demo .demoOnly{display:block}
 
   /* ---------------- 예시 견적 (3초 체험) ----------------
      첫 방문자가 빈 화면에서 막히지 않도록 버튼 한 번으로 현실적인 견적 한 건을 채운다.
-     체험판 제한(항목 3줄·1건) 안에서 동작하도록 정확히 3줄로 만든다. */
+     제한(항목 3줄·1건) 안에서 동작하도록 정확히 3줄로 만든다. */
   var SAMPLE = {
     customer: '서초 ○○아파트 101동',
     contact: '010-0000-0000',
@@ -918,7 +926,7 @@ body.is-demo .demoOnly{display:block}
       '<div class="sign">' + dotDate(q.date) + '<br><br>위와 같이 견적합니다.<br><br>' +
       (esc(co.name) || '○○인테리어') + (co.ceo ? ' 대표 ' + esc(co.ceo) : '') + ' (인)</div>' +
       '<div class="foot">' + [co.addr, co.tel ? 'T. ' + esc(co.tel) : '', co.email, co.bank ? '입금계좌 ' + esc(co.bank) : ''].filter(Boolean).join(' · ') + '</div>' +
-      (DEMO ? '<div class="wm">체험판</div>' : '');
+      DEMO_WM;
   }
 
   /* ---------------- views ---------------- */
@@ -967,7 +975,7 @@ body.is-demo .demoOnly{display:block}
     });
 
     $('#btnNew').addEventListener('click', function () {
-      if (DEMO && db.quotes.length >= 1) { toast('체험판은 견적 1건까지 저장됩니다 · 정식판은 제한 없음'); return; }
+      if (DEMO && db.quotes.length >= 1) { toast(DEMO_MSG_QUOTES); return; }
       current = newQuote();
       bumpSeq(current.date);
       db.quotes.push(current);
@@ -981,13 +989,13 @@ body.is-demo .demoOnly{display:block}
     if (heroSample) heroSample.addEventListener('click', loadSample);
 
     $('#btnAdd').addEventListener('click', function () {
-      if (DEMO && current.rows.length >= DEMO_MAX_ROWS) { toast('체험판은 항목 3줄까지입니다 · 정식판은 제한 없음'); return; }
+      if (DEMO && current.rows.length >= DEMO_MAX_ROWS) { toast(DEMO_MSG_ROWS); return; }
       current.rows.push(emptyRow());
       renderRows(); commitCurrentToDB(); saveNow();
     });
 
     $('#btnDup').addEventListener('click', function () {
-      if (DEMO) { toast('체험판에서는 복제할 수 없습니다 · 정식판에서 가능'); return; }
+      if (DEMO) { toast(DEMO_MSG_DUP); return; }
       var q = JSON.parse(JSON.stringify(current));
       q.id = uid();
       q.date = todayISO();
