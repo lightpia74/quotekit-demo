@@ -502,7 +502,7 @@ body.is-demo .demoOnly{display:block}
   <span>Free preview · up to 3 items, watermark on print</span>
   <div class="spacer"></div>
   <a class="btn demo-more" href="#more" id="btnMore">More free tools</a>
-  <a class="btn" href="#notify" id="btnBuy">Get Pro</a>
+  <a class="btn" href="https://ctee.kr/item/store/130077" id="btnBuy" target="_blank" rel="noopener">Get Pro — ₩15,000 →</a>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -569,14 +569,11 @@ body.is-demo .demoOnly{display:block}
 </section>
 
 <section class="more" id="notify">
-  <h2>Get QuoteKit Pro when it opens</h2>
-  <p class="more-lead"><b>Free preview</b> saves 1 quote with 3 line items and a watermark on print. <b>Pro ($19 one-time)</b> removes every limit and adds duplication, CSV and backup. Enter your email and we’ll notify you the day it opens. Only this email goes to the early-access list (Google Forms); your quote data is never sent.</p>
-  <form id="wlForm" action="https://docs.google.com/forms/d/e/1FAIpQLSfKQAvVezqowtr7Jk6dXSbAAs6ZoVQpxVbUXn4c0SuIRKxRJA/formResponse" method="POST" target="wlSink" novalidate style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-    <label for="wlEmail" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label>
-    <input id="wlEmail" type="email" name="entry.682333004" required placeholder="you@company.com" autocomplete="email" style="flex:1 1 220px;min-width:0;font:inherit;font-size:14px;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#fff">
-    <button class="btn btn-primary" type="submit">Join early access</button>
-  </form>
-  <p class="more-lead" id="wlOk" role="status" style="margin-top:8px;color:#0b5d4c;font-weight:800;display:none">You’re on the early-access list — we’ll email you when QuoteKit Pro opens.</p>
+  <div style="border:1px solid #d9e3ee;border-radius:14px;background:#f7fafd;padding:16px;font-family:inherit;color:#0f172a">
+    <h3 style="font-size:16px;margin:0 0 6px">Get the full version — ₩15,000</h3>
+    <p style="font-size:13px;color:#475569;line-height:1.6;margin:0 0 12px">The full version is available now. <b>Runs right in your browser — no install · One-time payment, yours for life</b> — removes every trial limit and the watermark. The checkout page is in Korean.</p>
+    <p style="margin:0"><a class="btn" href="https://ctee.kr/item/store/130077" target="_blank" rel="noopener" style="display:inline-block;min-height:44px;line-height:44px;padding:0 16px;border-radius:10px;background:#0e5b48;color:#fff;font-weight:800;font-size:14px;text-decoration:none">Buy on CTEE — ₩15,000 (instant download) →</a></p>
+  </div>
 </section>
 
 <section class="more" id="more">
@@ -629,7 +626,7 @@ body.is-demo .demoOnly{display:block}
   var DEMO_MSG_ROWS = 'Free preview takes 3 line items · Pro has no limit';
   var DEMO_MSG_DUP = 'Duplicating is off in the free preview · available in Pro';
   var KEY = 'quotekit_en_v1';
-  var BUY_URL = '#notify';
+  var BUY_URL = 'https://ctee.kr/item/store/130077';
 
   var DEFAULT_TERMS =
     '1. This quotation is valid until the date shown above.\n' +
@@ -1359,7 +1356,7 @@ body.is-demo .demoOnly{display:block}
 
     document.body.classList.add('is-demo');
     var buy = $('#btnBuy');
-    if (buy) buy.href = BUY_URL;
+    if (buy) { buy.href = BUY_URL; buy.target = '_blank'; buy.rel = 'noopener'; }
 
     window.addEventListener('beforeunload', saveNow);
   }
