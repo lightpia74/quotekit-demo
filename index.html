@@ -478,7 +478,7 @@ a.lang:hover{border-color:#1d4ed8}
   <span>체험판 · 항목 3줄까지, 인쇄물에 워터마크</span>
   <div class="spacer"></div>
   <a class="btn demo-more" href="#more" id="btnMore">무료 도구 2종</a>
-  <a class="btn" href="#" id="btnBuy">정식판 보기</a>
+  <a class="btn" href="https://ctee.kr/item/store/130077" id="btnBuy" target="_blank" rel="noopener">정식판 구매 — 15,000원 →</a>
 </div>
 <!--/DEMO-ONLY-->
 <div class="toast" id="toast"></div>
@@ -496,7 +496,7 @@ a.lang:hover{border-color:#1d4ed8}
   var DEMO_MSG_ROWS = '체험판은 항목 3줄까지입니다 · 정식판은 제한 없음';
   var DEMO_MSG_DUP = '체험판에서는 복제할 수 없습니다 · 정식판에서 가능';
   var KEY = 'quotekit_v1';
-  var BUY_URL = '#notify'; // 정식판 출시 알림 섹션(2026-12-18) — 크몽 상품 승인 후 상품 URL 로 교체
+  var BUY_URL = 'https://ctee.kr/item/store/130077'; // 정식판 판매 페이지 (크티)
 
   var DEFAULT_TERMS =
     '1. 본 견적은 작성일로부터 유효기간 내에 한합니다.\n' +
@@ -1219,7 +1219,7 @@ a.lang:hover{border-color:#1d4ed8}
     if (DEMO) {
       document.body.classList.add('is-demo');
       var buy = $('#btnBuy');
-      if (buy) buy.href = BUY_URL;
+      if (buy) { buy.href = BUY_URL; buy.target = '_blank'; buy.rel = 'noopener'; }
     }
 
     window.addEventListener('beforeunload', saveNow);
@@ -1316,14 +1316,15 @@ a.lang:hover{border-color:#1d4ed8}
 </section>
 
 <section class="more" id="notify">
-  <h2>정식판 출시 알림 신청</h2>
-  <p class="more-lead">정식판(19,000원 · 1회 결제)은 크몽 등록 심사를 거쳐 공개됩니다. 이 페이지에서 이메일을 남겨 주시면 공개 당일에 알려 드립니다. 입력한 이메일만 전송되고 견적 자료는 전송되지 않습니다.</p>
-  <form id="qkWaitlist" action="https://docs.google.com/forms/d/e/1FAIpQLSfe7_yPEbS0BcstMWW1rj_3cm5A-BcM7YhglV_HrN8o5bDCvA/formResponse" method="POST" target="_blank" rel="noopener" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-    <label for="qkWlEmail" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">알림 받을 이메일</label>
-    <input id="qkWlEmail" type="email" name="entry.1834814202" required placeholder="알림 받을 이메일 (예: name@company.com)" autocomplete="email" style="flex:1 1 220px;min-width:0;font:inherit;font-size:14px;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#fff">
-    <button class="btn" type="submit">정식판 알림 신청</button>
-  </form>
-  <p class="more-lead" style="margin-top:8px">크몽 상품이 열리면 이 페이지에도 바로 연결됩니다. 문의·환불은 크몽 규정 기준입니다.</p>
+  <div style="border:1px solid #d9e3ee;border-radius:14px;background:#f7fafd;padding:16px;font-family:inherit">
+    <h2 style="font-size:16px;margin:0 0 6px;color:#0f172a">정식판 구매 — 15,000원</h2>
+    <p style="font-size:13px;color:#475569;line-height:1.6;margin:0 0 12px">지금 바로 구매할 수 있습니다. <b>1회 결제 · 평생 사용</b> — 체험판의 모든 제한과 워터마크가 사라집니다.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="https://ctee.kr/item/store/130077" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:#0e5b48;color:#fff;font-size:14px;font-weight:800;text-decoration:none">크티에서 구매 — 15,000원 (즉시 다운로드) →</a>
+      <a href="https://code-market.kr/resources/견적킷-시공-인테리어-견적서-자동-작성-웹앱-원가-마진-부가세-a4-pdf-dur4" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #c2d0dd;background:#fff;color:#0f172a;font-size:13.5px;font-weight:700;text-decoration:none">코드마켓에서 보기</a>
+    </div>
+    <p style="font-size:12px;color:#64748b;line-height:1.5;margin:10px 0 0">크티: 결제 즉시 다운로드 · 코드마켓: 결제 확인 후 평일 24시간 이내 판매자 전달 · 문의·환불은 판매처 규정 기준입니다.</p>
+  </div>
 </section>
 
 <section class="seo">
